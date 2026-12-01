@@ -10,7 +10,7 @@ const FENCE_TYPES = [
   ['G', 'Gates'],
 ];
 const FENCE = {
-  key: 'fence', icon: '🚧', title: 'Fence & Gates Checklist', code: 'HW1-QC-CHK-12.01 (rev 03)',
+  key: 'fence', icon: '<svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true"><defs><clipPath id="mesh"><rect x="9" y="10" width="30" height="30"/></clipPath></defs><g clip-path="url(#mesh)" stroke="#8a9399" stroke-width="1.3" fill="none"><line x1="-26" y1="10" x2="4" y2="40"/><line x1="4" y1="10" x2="-26" y2="40"/><line x1="-18" y1="10" x2="12" y2="40"/><line x1="12" y1="10" x2="-18" y2="40"/><line x1="-10" y1="10" x2="20" y2="40"/><line x1="20" y1="10" x2="-10" y2="40"/><line x1="-2" y1="10" x2="28" y2="40"/><line x1="28" y1="10" x2="-2" y2="40"/><line x1="6" y1="10" x2="36" y2="40"/><line x1="36" y1="10" x2="6" y2="40"/><line x1="14" y1="10" x2="44" y2="40"/><line x1="44" y1="10" x2="14" y2="40"/><line x1="22" y1="10" x2="52" y2="40"/><line x1="52" y1="10" x2="22" y2="40"/><line x1="30" y1="10" x2="60" y2="40"/><line x1="60" y1="10" x2="30" y2="40"/><line x1="38" y1="10" x2="68" y2="40"/><line x1="68" y1="10" x2="38" y2="40"/></g><line x1="6" y1="10" x2="42" y2="10" stroke="#5f686e" stroke-width="2.4"/><rect x="3" y="6" width="6" height="38" rx="2" fill="#5f686e"/><rect x="39" y="6" width="6" height="38" rx="2" fill="#5f686e"/><line x1="2" y1="44" x2="46" y2="44" stroke="#7a5a3a" stroke-width="2"/></svg>', title: 'Fence & Gates Checklist', code: 'HW1-QC-CHK-12.01 (rev 03)',
   pdfTitle: 'Fences and Gates: Installation / Removal', every: 'Fill in and send weekly',
   freq: true, qcCol: true,
   sections: [
@@ -108,7 +108,7 @@ const FENCE = {
 const PLANT_TYPES = ['Tree planting', 'Shrub planting', 'Restoration / compensation planting', 'Riparian / emergent planting', 'Seeding'];
 // Same checks as the KEA Planting Completion Sign-Off, with the KEA-only references taken out.
 const PLANT = {
-  key: 'plant', icon: '🌱', title: 'Planting Sign-Off', code: 'Planting Completion Sign-Off',
+  key: 'plant', icon: '<svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true"><rect x="21" y="36" width="6" height="9" rx="1" fill="#7a5a3a"/><polygon points="24,3 34,16 29,16 38,27 32,27 41,38 7,38 16,27 10,27 19,16 14,16" fill="#2f7a44"/><polygon points="24,3 34,16 29,16 38,27 32,27 41,38 24,38" fill="#1f4d2b"/></svg>', title: 'Planting Sign-Off', code: 'Planting Completion Sign-Off',
   pdfTitle: 'Planting Completion Sign-Off', every: 'When an area is finished',
   freq: false, qcCol: false,
   sections: [
