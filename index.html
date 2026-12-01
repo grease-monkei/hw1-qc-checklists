@@ -12,9 +12,13 @@
 :root{--bg:#f3f5f2;--card:#fff;--ink:#1c2420;--muted:#66706a;--line:#d7ddd8;--brand:#1f4d2b;--brand2:#2f7a44;--warn:#b54a1c;--hp:#8a1c1c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:110px}
-header{background:var(--brand);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top{position:sticky;top:0;z-index:5}
+.brandbar{background:#fff;padding:8px 16px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.brandbar img{height:50px;display:block}
+header{background:var(--brand);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 header h1{font-size:18px;margin:0}
 header small{opacity:.8;font-size:12px}
+.homelogo{display:block;width:78%;max-width:340px;margin:14px auto 4px}
 main{max-width:720px;margin:0 auto;padding:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:14px 16px}
 .card h2{font-size:17px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -69,7 +73,8 @@ button.sm{padding:6px 10px;font-size:13px}
 </style>
 </head>
 <body>
-<header><div><h1 id="htitle">QC Checklists</h1><small id="hsub"></small></div><span id="hbtn"></span></header>
+<div class="top"><div class="brandbar" id="brandbar"><img src="logo.png" alt="Blue Pine Enterprises Ltd."></div>
+<header><div><h1 id="htitle">QC Checklists</h1><small id="hsub"></small></div><span id="hbtn"></span></header></div>
 <div id="testbar"></div>
 <main id="app"></main>
 <div class="bar" id="bar"></div>
@@ -227,12 +232,19 @@ async function buildPdf(f){
  const text=(t,x,yy,sz=9,font=fn,color=black)=>pg.drawText(pdfTxt(t),{x,y:yy,size:sz,font,color});
  const box=(x,yy,w,h,fill)=>pg.drawRectangle({x,y:yy,width:w,height:h,borderColor:line,borderWidth:.6,color:fill});
  let pageNo=0;
+ // Blue Pine logo (same as the website): small on every page, large at the top of page 1
+ let logo=null;try{logo=await pdf.embedPng(await (await fetch('logo.png')).arrayBuffer())}catch(e){}
+ const lw=h=>logo?logo.width*h/logo.height:0;
  function newPage(){pg=pdf.addPage([W,H]);pageNo++;y=H-M;
-  text(JOB.project,M,H-24,7.5,fn,grey);text(`${def.code} · page ${pageNo}`,W-M-fn.widthOfTextAtSize(pdfTxt(`${def.code} · page ${pageNo}`),7.5),H-24,7.5,fn,grey);y=H-40}
+  if(logo&&pageNo>1)pg.drawImage(logo,{x:M,y:H-31,width:lw(15),height:15});
+  const px=pageNo>1&&logo?M+lw(15)+8:M;
+  text(JOB.project,px,H-24,7.5,fn,grey);text(`${def.code} · page ${pageNo}`,W-M-fn.widthOfTextAtSize(pdfTxt(`${def.code} · page ${pageNo}`),7.5),H-24,7.5,fn,grey);y=H-40}
  newPage();
- text(def.pdfTitle,M,y-14,15,fb);y-=20;
- text(def.code+(f==='fence'?'  -  CHECKLIST TO BE COMPLETED AND SUBMITTED WEEKLY':''),M,y-10,8.5,fn,grey);y-=16;
- text(`Subcontractor: Blue Pine Enterprises Ltd.   ·   Client: ${JOB.client}`,M,y-10,8.5);y-=20;
+ const LH=50,tx=logo?M+lw(LH)+16:M;
+ if(logo)pg.drawImage(logo,{x:M,y:y-LH,width:lw(LH),height:LH});
+ text(def.pdfTitle,tx,y-18,15,fb);
+ text(def.code+(f==='fence'?'  -  COMPLETED AND SUBMITTED WEEKLY':''),tx,y-31,8.5,fn,grey);
+ text(`Subcontractor: Blue Pine Enterprises Ltd.   ·   Client: ${JOB.client}`,tx,y-44,8.5);y-=LH+12;
  // header fields, two per row
  const fields=f==='fence'
   ?[['Start date',fmtDate(d.start)],['Finish date',fmtDate(d.finish)],['Alignment',d.alignment],['Drawing(s) #',d.drawings],['Station start',d.staStart],['Station finish',d.staFinish],
