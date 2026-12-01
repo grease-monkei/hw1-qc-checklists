@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hwy 1 QC Checklists</title>
+<meta name="theme-color" content="#1f4d2b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#1c2420;--muted:#66706a;--line:#d7ddd8;--brand:#1f4d2b;--brand2:#2f7a44;--warn:#b54a1c;--hp:#8a1c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:110px}
+header{background:var(--brand);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:18px;margin:0}
+header small{opacity:.8;font-size:12px}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:14px 16px}
+.card h2{font-size:17px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 span{font-weight:500;font-size:14px;color:var(--brand2)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+input[type=date]{min-width:0;padding:11px 8px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.row4 input{text-align:center;padding:10px 4px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 12px;cursor:pointer;color:var(--ink)}
+button.on{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+button.n.on{background:var(--warn);border-color:var(--warn)}
+button.na.on{background:#7a837d;border-color:#7a837d}
+button.primary{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+button.big{width:100%;margin-top:10px;padding:14px;border:2px dashed var(--brand2);color:var(--brand);font-weight:700;background:#f7fbf7}
+button.sm{padding:6px 10px;font-size:13px}
+.hdr{font-size:13px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.5);padding:6px 10px;white-space:nowrap}
+.pick button{display:block;width:100%;text-align:left;margin-top:6px}
+.home{display:block;width:100%;text-align:left;padding:18px 16px;margin:12px 0;border-radius:14px;border:1px solid var(--line);background:#fff}
+.home b{font-size:19px;display:block}
+.home .ic{font-size:30px;float:left;margin:2px 14px 0 0}
+.home small{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.home .st{color:var(--brand2);font-size:13px;margin-top:6px;display:block;clear:both}
+.sec{margin-top:16px}
+.sec h3{font-size:15px;margin:0 0 2px;display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--brand)}
+.it{padding:10px 0;border-bottom:1px solid var(--line)}
+.it .q{font-size:15px}
+.it .q b{color:var(--muted);font-weight:600;margin-right:4px}
+.it ul{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:13px}
+.it .b{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.it .b button{padding:10px 0;font-size:15px}
+.it.no{background:#fff4ef}
+.fq{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;color:var(--muted);vertical-align:1px}
+.fq.hp{background:var(--hp);color:#fff;border-color:var(--hp);font-weight:700}
+.hpnote{background:#fbeaea;border:1px solid var(--hp);color:var(--hp);border-radius:8px;padding:6px 10px;font-size:13px;margin-top:6px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.photos div{position:relative}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.photos button{position:absolute;top:4px;right:4px;padding:2px 8px;background:rgba(0,0,0,.6);color:#fff;border:0}
+#sig{width:100%;height:150px;border:1px solid var(--line);border-radius:9px;background:#fff;touch-action:none;display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+.bar button{flex:1;padding:14px}
+.bar button.s{flex:0 0 30%}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:2000;max-width:90%;text-align:center}
+.test{background:#b54a1c;color:#fff;text-align:center;font-size:13px;padding:6px}
+.pend{background:#fff4e5;border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.prog{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.prog div{height:100%;background:var(--brand2)}
+</style>
+</head>
+<body>
+<header><div><h1 id="htitle">QC Checklists</h1><small id="hsub"></small></div><span id="hbtn"></span></header>
+<div id="testbar"></div>
+<main id="app"></main>
+<div class="bar" id="bar"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="pics" accept="image/*" multiple style="display:none">
+
+<script src="config.js"></script>
+<script src="forms.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+const Q=new URLSearchParams(location.search);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEFS={fence:FENCE,plant:PLANT};
+const ANS=[['y','Yes'],['n','No'],['na','N/A']];
+
+// ---------- state ----------
+function blankFence(){return{start:today(),finish:'',alignment:'',staStart:'',staFinish:'',drawings:'',mix:'',work:[],types:[],typeText:'',chk:{},comment:'',ncr:'',photos:[],date:today()}}
+function blankPlant(){return{area:'',station:'',dates:today(),drawings:'',m2:'',trees:'',shrubs:'',plugs:'',other:'',ptypes:[],chk:{},comment:'',photos:[],date:today()}}
+const BLANK={fence:blankFence,plant:blankPlant};
+function load(k,def){try{return Object.assign(def(),JSON.parse(localStorage.getItem(k))||{})}catch(e){return def()}}
+const D={fence:load('hw1-fence',blankFence),plant:load('hw1-plant',blankPlant)};
+const ME=load('hw1-me',()=>({name:Q.get('by')||'',sig:'',to:JOB.to,cc:JOB.cc,recent:[]}));
+if(!Array.isArray(ME.recent))ME.recent=[];
+let V='home',PH={};
+let saveT;function saveNow(){clearTimeout(saveT);try{localStorage.setItem('hw1-fence',JSON.stringify(D.fence));localStorage.setItem('hw1-plant',JSON.stringify(D.plant));localStorage.setItem('hw1-me',JSON.stringify(ME))}catch(e){toast('Phone storage is full - remove a photo.')}}
+function later(){clearTimeout(saveT);saveT=setTimeout(saveNow,400)}
+function toast(m,ms=2600){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms)}
+
+// ---------- storage (photos + waiting uploads) ----------
+function idb(){return new Promise((res,rej)=>{const q=indexedDB.open('hw1-qc',1);q.onupgradeneeded=()=>{q.result.createObjectStore('ph');q.result.createObjectStore('pending')};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function tx(store,mode,fn){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction(store,mode);fn(t.objectStore(store));t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+const phPut=(id,v)=>tx('ph','readwrite',s=>s.put(v,id));
+const phDel=id=>tx('ph','readwrite',s=>s.delete(id));
+async function all(store,pairs){const db=await idb();return new Promise(res=>{const o=pairs?[]:{},c=db.transaction(store).objectStore(store).openCursor();c.onsuccess=()=>{const k=c.result;if(k){pairs?o.push([k.key,k.value]):o[k.key]=k.value;k.continue()}else res(o)}})}
+
+// ---------- which items show ----------
+const shown=(f,s)=>f==='fence'?s.when(D.fence.work,D.fence.types):true;
+const liveItems=f=>DEFS[f].sections.filter(s=>shown(f,s)).flatMap(s=>s.items);
+function counts(f){const it=liveItems(f),d=D[f];return{n:it.length,done:it.filter(i=>d.chk[i[0]]).length,no:it.filter(i=>d.chk[i[0]]==='n').length}}
+
+// ---------- render ----------
+function go(v){V=v;history.replaceState(null,'',v==='home'?location.pathname+location.search:'#'+v);render();scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);V=DEFS[v]?v:'home';render()});
+function render(){
+ const pend='';
+ if(V==='home')return renderHome(pend);
+ const f=V,def=DEFS[f],d=D[f];
+ document.getElementById('htitle').textContent=def.title;
+ document.getElementById('hsub').textContent=`${JOB.name} · ${def.every}`;
+ document.getElementById('hbtn').innerHTML=`<button class="hdr" onclick="newForm('${f}')">New</button>`;
+ document.getElementById('bar').innerHTML=`<button class="s" onclick="go('home')">‹ Back</button><button class="s" onclick="preview('${f}')">Preview</button><button class="primary" onclick="toEmail()">Finish ›</button>`;
+ let h=pend+(f==='fence'?fenceTop():plantTop());
+ const c=counts(f);
+ if(c.n){
+  h+=`<div class="card"><h2>Checklist<span>${c.done} of ${c.n} done${c.no?` · ${c.no} No`:''}</span></h2><div class="prog"><div style="width:${Math.round(100*c.done/c.n)}%"></div></div>
+   ${def.freq?'<div class="hint">S = at start · O = ongoing · E = at end · <b style="color:var(--hp)">HP = hold point, wait for acceptance</b></div>':''}
+   ${def.sections.filter(s=>shown(f,s)).map(s=>`<div class="sec"><h3>${esc(s.no)}. ${esc(s.t)}<span style="display:flex;gap:4px;flex:0 0 auto"><button class="sm" onclick="setSec('${f}','${s.no}','y')">All Yes</button><button class="sm" onclick="setSec('${f}','${s.no}','na')">All N/A</button></span></h3>
+    ${s.items.map(it=>{const a=d.chk[it[0]];return`<div class="it ${a==='n'?'no':''}"><div class="q"><b>${esc(it[0])}</b>${esc(it[1])}${it[3]?`<span class="fq ${it[3]==='HP'?'hp':''}">${it[3]}</span>`:''}</div>
+     ${it[2].length?`<ul>${it[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+     ${it[3]==='HP'?'<div class="hpnote">Hold point: don\'t go ahead until this is accepted.</div>':''}
+     <div class="b">${ANS.map(([k,l])=>`<button class="${k} ${a===k?'on':''}" onclick="setChk('${f}','${it[0]}','${k}')">${l}</button>`).join('')}</div>
+     ${a==='n'?'<div class="hint" style="color:var(--warn)">Say what\'s wrong in Comments below.</div>':''}</div>`}).join('')}</div>`).join('')}</div>`;
+ }
+ h+=`<div class="card"><h2>Comments</h2><textarea oninput="D.${f}.comment=this.value;later()" placeholder="Anything not done, any No answers, anything the QC coordinator should know">${esc(d.comment)}</textarea>
+  ${f==='fence'?`<label>NCR # or RFI (if any)</label><input value="${esc(d.ncr)}" oninput="D.fence.ncr=this.value;later()">`:''}</div>`;
+ h+=`<div class="card"><h2>Photos<span>${d.photos.length?d.photos.length+' photo'+(d.photos.length>1?'s':''):'optional'}</span></h2>
+  <div class="photos">${d.photos.map((p,i)=>PH[p]?`<div><img src="${PH[p]}"><button onclick="delPhoto('${f}',${i})">✕</button></div>`:'').join('')}</div>
+  <div style="display:flex;gap:8px"><button class="big" onclick="pick('cam')">📷 Take photo</button><button class="big" style="flex:0 0 40%" onclick="pick('pics')">🖼 Gallery</button></div></div>`;
+ h+=`<div class="card"><h2>Sign-off</h2>
+  <div class="row"><div><label>Your name</label><input value="${esc(ME.name)}" oninput="ME.name=this.value;later()" placeholder="Name"></div>
+  <div><label>Date</label><input type="date" value="${esc(d.date)}" onchange="D.${f}.date=this.value;saveNow()"></div></div>
+  <label>Signature <button class="sm" style="float:right;margin-top:-6px" onclick="clearSig()">Clear</button></label><canvas id="sig"></canvas>
+  </div>`;
+ h+=`<div class="card"><h2>Email it</h2>
+  <label>Send to</label><input type="email" multiple list="recent" value="${esc(ME.to)}" oninput="ME.to=this.value;later()" placeholder="name@company.com">
+  <label>CC (optional)</label><input type="email" multiple list="recent" value="${esc(ME.cc)}" oninput="ME.cc=this.value;later()">
+  <datalist id="recent">${ME.recent.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>
+  <div class="hint">Separate more than one address with a comma.</div>
+  <button class="primary" style="width:100%;margin-top:10px;padding:15px" onclick="sendForm('${f}')">📧 Email the PDF</button>
+  <button style="width:100%;margin-top:8px" onclick="savePdf('${f}')">⬇ Just save the PDF</button>
+  <div class="hint" style="margin-top:10px">Your email app opens with the PDF attached and the address copied, so paste it into To if it isn't filled in.${def.qcCol?' The PDF is the client\'s 12.01 layout; the Quality Coordinator columns are left blank for them.':''}</div></div>`;
+ document.getElementById('app').innerHTML=h;
+ initSig();
+}
+function renderHome(pend){
+ document.getElementById('htitle').textContent='QC Checklists';
+ document.getElementById('hsub').textContent=`Blue Pine · ${JOB.name}`;
+ document.getElementById('hbtn').innerHTML='';
+ document.getElementById('bar').innerHTML='';
+ const card=f=>{const def=DEFS[f],c=counts(f),started=c.done||D[f].photos.length||(f==='fence'?D.fence.work.length:D.plant.area);
+  return`<button class="home" onclick="go('${f}')"><span class="ic">${def.icon}</span><b>${def.title}</b><small>${esc(def.code)} · ${esc(def.every)}</small>
+   <span class="st">${started?(c.n?`In progress: ${c.done} of ${c.n} done`:'In progress'):'Tap to start'}</span></button>`};
+ document.getElementById('app').innerHTML=pend+`<div class="hint" style="margin-top:6px">Pick the checklist. Your answers save on the phone as you go, even with no signal.</div>`+card('fence')+card('plant')
+  +`<div class="hint" style="margin-top:18px">Finished? Tap <b>Finish</b>, type who it goes to, and tap <b>Email the PDF</b>.</div>`;
+}
+function fenceTop(){const d=D.fence;
+ return`<div class="card"><h2>1. What are you doing?</h2>
+  <div class="row">${[['remove','Removing fence'],['install','Installing fence']].map(([k,l])=>`<button class="${d.work.includes(k)?'on':''}" onclick="tog('fence','work','${k}')">${d.work.includes(k)?'☑':'☐'} ${l}</button>`).join('')}</div>
+  ${d.work.includes('install')?`<label>Type of fence / gate (pick all that apply)</label><div class="pick">${FENCE_TYPES.map(([k,l])=>`<button class="${d.types.includes(k)?'on':''}" onclick="tog('fence','types','${k}')">${d.types.includes(k)?'☑':'☐'} ${esc(l)}</button>`).join('')}</div>`:''}
+  ${d.work.length?'':'<div class="hint">Pick one or both. The checklist only shows what applies.</div>'}</div>
+ <div class="card"><h2>2. Where and when</h2>
+  <div class="row"><div><label>Start date</label><input type="date" value="${esc(d.start)}" onchange="D.fence.start=this.value;saveNow()"></div><div><label>Finish date</label><input type="date" value="${esc(d.finish)}" onchange="D.fence.finish=this.value;saveNow()"></div></div>
+  <label>Alignment</label><input value="${esc(d.alignment)}" oninput="D.fence.alignment=this.value;later()">
+  <div class="row"><div><label>Station start</label><input value="${esc(d.staStart)}" oninput="D.fence.staStart=this.value;later()" placeholder="e.g. 12+340"></div><div><label>Station finish</label><input value="${esc(d.staFinish)}" oninput="D.fence.staFinish=this.value;later()"></div></div>
+  <label>Drawing(s) #</label><input value="${esc(d.drawings)}" oninput="D.fence.drawings=this.value;later()">
+  <label>Type of fence / gate installed (details)</label><input value="${esc(d.typeText)}" oninput="D.fence.typeText=this.value;later()" placeholder="e.g. Type B, 1.2 m, wood posts">
+  ${d.types.includes('D')?`<label>Concrete mix design (item 1.04)</label><input value="${esc(d.mix)}" oninput="D.fence.mix=this.value;later()">`:''}</div>`}
+function plantTop(){const d=D.plant;
+ return`<div class="card"><h2>Area</h2>
+  <label>Area / location</label><input value="${esc(d.area)}" oninput="D.plant.area=this.value;later()" placeholder="e.g. Ditch north of the bridge">
+  <div class="row"><div><label>Station(s)</label><input value="${esc(d.station)}" oninput="D.plant.station=this.value;later()"></div><div><label>Date(s) planted</label><input value="${esc(d.dates)}" oninput="D.plant.dates=this.value;later()" placeholder="e.g. Dec 1-4"></div></div>
+  <div class="row"><div><label>Drawing(s) #</label><input value="${esc(d.drawings)}" oninput="D.plant.drawings=this.value;later()"></div><div><label>Area (m²)</label><input inputmode="decimal" value="${esc(d.m2)}" oninput="D.plant.m2=this.value;later()"></div></div>
+  <label>Installed</label><div class="row4">${[['trees','Trees'],['shrubs','Shrubs'],['plugs','Plugs'],['other','Other']].map(([k,l])=>`<div><input inputmode="numeric" value="${esc(d[k])}" oninput="D.plant.${k}=this.value;later()" placeholder="${l}"><div class="hint" style="text-align:center;margin:2px 0 0">${l}</div></div>`).join('')}</div>
+  <label>Type of area</label><div class="pick">${PLANT_TYPES.map((t,i)=>`<button class="${d.ptypes.includes(i)?'on':''}" onclick="tog('plant','ptypes',${i})">${d.ptypes.includes(i)?'☑':'☐'} ${esc(t)}</button>`).join('')}</div></div>`}
+function tog(f,k,v){const a=D[f][k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);saveNow();render()}
+function setChk(f,id,k){D[f].chk[id]=D[f].chk[id]===k?undefined:k;saveNow();render()}
+function setSec(f,no,k){DEFS[f].sections.find(s=>s.no===no).items.forEach(it=>D[f].chk[it[0]]=k);saveNow();render()}
+
+// ---------- signature (kept for both forms) ----------
+function initSig(){const c=document.getElementById('sig');if(!c)return;const r=c.getBoundingClientRect(),k=2;c.width=r.width*k;c.height=r.height*k;const x=c.getContext('2d');x.scale(k,k);x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0b2a6b';
+ if(ME.sig){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=ME.sig}
+ let on=false,dirty=false;const p=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);const[a,b]=p(e);x.beginPath();x.moveTo(a,b)};
+ c.onpointermove=e=>{if(!on)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke();dirty=true};
+ c.onpointerup=()=>{on=false;if(dirty){ME.sig=c.toDataURL('image/png');saveNow()}}}
+function clearSig(){ME.sig='';saveNow();render()}
+
+// ---------- photos ----------
+function pick(id){document.getElementById(id).value='';document.getElementById(id).click()}
+function shrink(file,max=1400){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+const pid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+document.getElementById('cam').onchange=document.getElementById('pics').onchange=async e=>{const f=V;if(!DEFS[f])return;for(const file of e.target.files){const d=await shrink(file),id=pid();PH[id]=d;await phPut(id,d);D[f].photos.push(id)}saveNow();render()};
+async function delPhoto(f,i){const id=D[f].photos[i];await phDel(id);delete PH[id];D[f].photos.splice(i,1);saveNow();render()}
+
+// ---------- new form ----------
+async function newForm(f){if(!confirm('Start a new '+DEFS[f].title+'?\n\nClears this checklist. Your name and signature are kept.'))return;
+ for(const id of D[f].photos){await phDel(id);delete PH[id]}D[f]=BLANK[f]();saveNow();render();toast('New checklist started')}
+
+// ---------- PDF ----------
+const safe=s=>String(s||'').replace(/[\/\\:*?"<>|]/g,'-').trim();
+const fmtDate=d=>{if(!d)return'';try{return new Date(d+'T12:00').toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'})}catch(e){return d}};
+const where=f=>f==='fence'?[D.fence.staStart,D.fence.staFinish].filter(Boolean).join(' to ')||D.fence.alignment:D.plant.area;
+function baseName(f){return f==='fence'?`${JOB.name} - Fence and Gates 12.01 - ${safe(where(f))||'checklist'} ${D.fence.date}`:`${JOB.name} - Planting Sign-Off - ${safe(D.plant.area)||'area'} ${D.plant.date}`}
+// Characters the built-in PDF font can't draw.
+const pdfTxt=s=>String(s??'').replace(/[≤]/g,'<=').replace(/[≥]/g,'>=').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\x20-\x7E\xA0-\xFF\n]/g,'');
+async function buildPdf(f){
+ const {PDFDocument,StandardFonts,rgb}=PDFLib;const def=DEFS[f],d=D[f];
+ const pdf=await PDFDocument.create(),fn=await pdf.embedFont(StandardFonts.Helvetica),fb=await pdf.embedFont(StandardFonts.HelveticaBold);
+ const W=612,H=792,M=36,ink=rgb(.04,.16,.42),grey=rgb(.45,.45,.45),black=rgb(0,0,0),shade=rgb(.9,.92,.9),line=rgb(.55,.55,.55);
+ let pg,y;
+ const wrap=(t,font,sz,w)=>{const out=[];for(const para of pdfTxt(t).split('\n')){let cur='';for(const word of para.split(/\s+/).filter(Boolean)){const tt=cur?cur+' '+word:word;if(font.widthOfTextAtSize(tt,sz)>w&&cur){out.push(cur);cur=word}else cur=tt}out.push(cur)}return out};
+ const text=(t,x,yy,sz=9,font=fn,color=black)=>pg.drawText(pdfTxt(t),{x,y:yy,size:sz,font,color});
+ const box=(x,yy,w,h,fill)=>pg.drawRectangle({x,y:yy,width:w,height:h,borderColor:line,borderWidth:.6,color:fill});
+ let pageNo=0;
+ function newPage(){pg=pdf.addPage([W,H]);pageNo++;y=H-M;
+  text(JOB.project,M,H-24,7.5,fn,grey);text(`${def.code} · page ${pageNo}`,W-M-fn.widthOfTextAtSize(pdfTxt(`${def.code} · page ${pageNo}`),7.5),H-24,7.5,fn,grey);y=H-40}
+ newPage();
+ text(def.pdfTitle,M,y-14,15,fb);y-=20;
+ text(def.code+(f==='fence'?'  -  CHECKLIST TO BE COMPLETED AND SUBMITTED WEEKLY':''),M,y-10,8.5,fn,grey);y-=16;
+ text(`Subcontractor: Blue Pine Enterprises Ltd.   ·   Client: ${JOB.client}`,M,y-10,8.5);y-=20;
+ // header fields, two per row
+ const fields=f==='fence'
+  ?[['Start date',fmtDate(d.start)],['Finish date',fmtDate(d.finish)],['Alignment',d.alignment],['Drawing(s) #',d.drawings],['Station start',d.staStart],['Station finish',d.staFinish],
+    ['Work',[d.work.includes('remove')&&'Removal',d.work.includes('install')&&'Installation'].filter(Boolean).join(' + ')],['Concrete mix design',d.mix],
+    ['Type of fence / gate installed',[FENCE_TYPES.filter(t=>d.types.includes(t[0])).map(t=>t[1]).join(', '),d.typeText].filter(Boolean).join(' - '),1]]
+  :[['Area / location',d.area,1],['Station(s)',d.station],['Date(s) planted',d.dates],['Drawing(s) #',d.drawings],['Area (m²)',d.m2],
+    ['Installed',[['Trees',d.trees],['Shrubs',d.shrubs],['Plugs',d.plugs],['Other',d.other]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('   '),1],
+    ['Type of area',d.ptypes.map(i=>PLANT_TYPES[i]).join(', '),1]];
+ const half=(W-2*M)/2;let col=0;
+ for(const [k,v,full] of fields){const w=full?W-2*M:half,x=full?M:M+col*half;if(full&&col){y-=18;col=0}
+  box(x,y-18,w,18);text(k+':',x+4,y-12,8,fb);text(v||'',x+8+fb.widthOfTextAtSize(pdfTxt(k+':'),8),y-12,9,fn,ink);
+  if(full||col){y-=18;col=0}else col=1}
+ if(col)y-=18;y-=12;
+ // checklist table
+ const cols=def.qcCol?[['Item',38],['Description',320],['Freq.',38],['Field',62],['Quality Coordinator',82]]:[['Item',38],['Description',412],['Yes / No / N/A',90]];
+ const xs=[];{let x=M;for(const c of cols){xs.push(x);x+=c[1]}}
+ const thead=()=>{const h=def.qcCol?22:16;cols.forEach((c,i)=>{box(xs[i],y-h,c[1],h,shade);const ls=wrap(c[0],fb,7.5,c[1]-6);ls.forEach((l,j)=>text(l,xs[i]+3,y-9-j*8,7.5,fb))});y-=h};
+ const need=h=>{if(y-h<M+10){newPage();thead()}};
+ thead();
+ for(const s of def.sections){const on=shown(f,s);
+  need(16+14);box(M,y-15,W-2*M,15,shade);text(`${s.no}   ${s.t}${on?'':'   (not part of this work - N/A)'}`,M+4,y-11,8.5,fb,on?black:grey);y-=15;
+  for(const it of s.items){
+   const desc=[...wrap(it[1],fn,8,cols[1][1]-8),...it[2].flatMap(b=>wrap('- '+b,fn,7.5,cols[1][1]-14).map((l,i)=>(i?'   ':'')+l))];
+   const h=Math.max(14,desc.length*9.2+5);need(h);
+   cols.forEach((c,i)=>box(xs[i],y-h,c[1],h));
+   text(it[0],xs[0]+3,y-10,8,fb,on?black:grey);
+   desc.forEach((l,j)=>text(l,xs[1]+4,y-10-j*9.2,j<wrap(it[1],fn,8,cols[1][1]-8).length?8:7.5,fn,on?black:grey));
+   const ai=def.freq?3:2;if(def.freq)text(it[3],xs[2]+4,y-10,8,it[3]==='HP'?fb:fn);
+   const a=on?d.chk[it[0]]:'na',lab=a==='y'?'Yes':a==='n'?'NO':a==='na'?'N/A':'';
+   if(lab)text(lab,xs[ai]+(cols[ai][1]-(a==='n'?fb:fn).widthOfTextAtSize(lab,9))/2,y-10,9,a==='n'?fb:fn,a==='n'?rgb(.7,.1,.05):on?ink:grey);
+   y-=h}}
+ y-=8;
+ if(def.freq){need(30);for(const l of wrap('Legend: S = at Start of Process, Once = Once during process, E = End of Process, D = Daily, O = Ongoing, W = Weekly, M = Monthly, HOLD POINT (HP) = Wait for Acceptance before proceeding',fn,7.5,W-2*M)){text(l,M,y-8,7.5,fn,grey);y-=9}y-=8}
+ // comments
+ const cl=wrap(d.comment||'',fn,9,W-2*M-10);const ch=Math.max(40,cl.length*11+20);need(ch+10);
+ box(M,y-ch,W-2*M,ch);text('Comment (additional information):',M+4,y-11,8.5,fb);cl.forEach((l,j)=>text(l,M+6,y-24-j*11,9,fn,ink));y-=ch;
+ if(f==='fence'){need(20);box(M,y-18,W-2*M,18);text('NCR # or RFI (if any):',M+4,y-12,8.5,fb);text(d.ncr||'',M+110,y-12,9,fn,ink);y-=18}
+ y-=12;
+ // field sign-off
+ need(50);text('Completed by (Blue Pine field):',M,y-10,9,fb);y-=16;
+ box(M,y-34,230,34);text('Name:',M+4,y-12,8,fb);text(ME.name,M+8,y-27,10,fn,ink);
+ box(M+230,y-34,190,34);text('Signature:',M+234,y-12,8,fb);
+ if(ME.sig){try{const sg=await pdf.embedPng(ME.sig),k=Math.min(130/sg.width,26/sg.height);pg.drawImage(sg,{x:M+290,y:y-32,width:sg.width*k,height:sg.height*k})}catch(e){}}
+ box(M+420,y-34,W-2*M-420,34);text('Date:',M+424,y-12,8,fb);text(fmtDate(d.date),M+428,y-27,10,fn,ink);y-=34;
+ if(def.qcCol){y-=12;need(56);text('Quality Coordinator use:',M,y-10,9,fb);y-=16;
+  box(M,y-20,W-2*M,20);text('Conformance sign-off (work to proceed):     YES  [   ]       NO  [   ]',M+4,y-13,9,fb);y-=20;
+  box(M,y-24,330,24);text('Lead Quality Coordinator:',M+4,y-15,8.5,fb);box(M+330,y-24,W-2*M-330,24);text('Date:',M+334,y-15,8.5,fb);y-=24;
+  box(M,y-18,W-2*M,18);text('Reference Number (Lead Quality Coordinator use only):',M+4,y-12,8.5,fb);y-=18}
+ // photos, two per page
+ const pics=d.photos.filter(id=>PH[id]);
+ for(let i=0;i<pics.length;i+=2){newPage();text('Photos - '+def.pdfTitle,M,y-12,12,fb);
+  for(let j=0;j<2&&i+j<pics.length;j++){const im=await pdf.embedJpg(PH[pics[i+j]]),k=Math.min(540/im.width,320/im.height),top=H-70-j*350;
+   pg.drawImage(im,{x:(W-im.width*k)/2,y:top-im.height*k,width:im.width*k,height:im.height*k});text(`Photo ${i+j+1}`,M,top-im.height*k-11,8,fb)}}
+ return new Blob([await pdf.save()],{type:'application/pdf'});
+}
+const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+async function preview(f){if(!window.PDFLib){toast('Needs signal the very first time to load.');return}toast('Building PDF…',6000);
+ try{const b=await buildPdf(f),u=URL.createObjectURL(b),w=window.open(u,'_blank');if(!w){const a=document.createElement('a');a.href=u;a.download=baseName(f)+'.pdf';a.click()}toast('Done',1000)}catch(e){toast('Could not build the PDF: '+e.message,5000)}}
+
+// ---------- send ----------
+function toEmail(){const c=document.querySelector('.card:last-of-type');if(c)c.scrollIntoView({behavior:'smooth'})}
+const addrs=s=>String(s||'').split(/[,;\s]+/).map(x=>x.trim()).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+function check(f){const d=D[f],c=counts(f),miss=[];
+ if(f==='fence'&&!d.work.length)miss.push('Removing or installing');if(f==='plant'&&!d.area)miss.push('Area');
+ if(!ME.name)miss.push('Your name');if(!ME.sig)miss.push('Signature');if(c.n-c.done)miss.push((c.n-c.done)+' checklist item'+(c.n-c.done>1?'s':''));
+ if(c.no&&!d.comment.trim())miss.push('a comment for the No answer'+(c.no>1?'s':''));
+ return !miss.length||confirm('Missing: '+miss.join(', ')+'.\n\nGo ahead anyway?')}
+async function sendForm(f){
+ const to=addrs(ME.to),cc=addrs(ME.cc);
+ if(!to.length){toast('Type the email address to send it to.');document.querySelector('input[type=email]')?.focus();return}
+ // copy the address now, while the tap still counts, so it can be pasted into To
+ try{navigator.clipboard.writeText(to.join(', '))}catch(e){}
+ if(!check(f))return;
+ if(!window.PDFLib){toast('Needs signal the very first time to load. Try again with signal.');return}
+ toast('Building the PDF…',8000);
+ let blob;try{blob=await buildPdf(f)}catch(e){toast('Could not build the PDF: '+e.message,5000);return}
+ const d=D[f],c=counts(f),def=DEFS[f],name=baseName(f)+'.pdf';
+ const subject=`${JOB.name} - ${f==='fence'?'Fence and Gates checklist':'Planting Sign-Off'} - ${where(f)||fmtDate(d.date)}`;
+ const body=`Attached is the ${def.pdfTitle} (${def.code})${where(f)?' for '+where(f):''}, ${fmtDate(d.date)}.${c.no?`
+
+${c.no} item${c.no>1?'s':''} marked No - see the comments.`:''}
+
+${ME.name}
+Blue Pine Enterprises`;
+ ME.recent=[...new Set([...to,...cc,...ME.recent])].slice(0,12);saveNow();
+ await shareOut(blob,name,to,cc,subject,body)}
+async function savePdf(f){if(!check(f))return;if(!window.PDFLib){toast('Needs signal the very first time to load.');return}
+ try{const b=await buildPdf(f),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=baseName(f)+'.pdf';a.click();toast('PDF saved to Downloads',3000)}catch(e){toast('Could not build the PDF: '+e.message,5000)}}
+async function shareOut(blob,name,to,cc,subject,body){
+ const file=new File([blob],name,{type:'application/pdf'});
+ // Phones: the share sheet attaches the PDF (pick Outlook or Gmail). The address is on the clipboard.
+ if(navigator.canShare&&navigator.canShare({files:[file]})){toast('Address copied: '+to.join(', '),5000);
+  try{await navigator.share({files:[file],title:subject,text:body});return}catch(e){if(e.name==='AbortError')return}}
+ // Computers: save the PDF, then open email with To, CC, subject and message filled in; attach from Downloads.
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
+ setTimeout(()=>{if(confirm('PDF saved to Downloads.\n\nOpen email now? (Attach the PDF from Downloads.)'))location.href=`mailto:${to.join(',')}?${cc.length?'cc='+cc.join(',')+'&':''}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`},600)}
+
+// ---------- start ----------
+(async()=>{try{PH=await all('ph')}catch(e){}
+ const v=location.hash.slice(1);V=DEFS[v]?v:'home';render();
+ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')})();
+</script>
+</body>
+</html>
