@@ -4,7 +4,6 @@ const JOB = {
   name: 'Hwy 1 Mainline West',
   project: 'Fraser Valley Highway 1 Corridor Improvement Program - Mainline West',
   client: 'Safelink Partners',
-  // Filled into the "Send to" box the first time; the crew can change it, and the phone remembers what they used.
+  // Neal = the one-tap pick on the Email step; the crew types anyone else.
   to: 'neal@bluepineenterprises.com',
-  cc: 'tim@bluepineenterprises.com',
 };

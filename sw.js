@@ -1,5 +1,5 @@
 // Offline cache: app files + pdf-lib. Bump VERSION when the app changes.
-const VERSION='hw1qc-v2';
+const VERSION='hw1qc-v3';
 const FILES=['./','index.html','config.js','forms.js','manifest.webmanifest','icon-192.png','icon-512.png','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))));self.clients.claim()});

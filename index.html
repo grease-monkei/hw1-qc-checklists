@@ -93,8 +93,8 @@ function blankPlant(){return{area:'',station:'',dates:today(),drawings:'',m2:'',
 const BLANK={fence:blankFence,plant:blankPlant};
 function load(k,def){try{return Object.assign(def(),JSON.parse(localStorage.getItem(k))||{})}catch(e){return def()}}
 const D={fence:load('hw1-fence',blankFence),plant:load('hw1-plant',blankPlant)};
-const ME=load('hw1-me',()=>({name:Q.get('by')||'',sig:'',to:JOB.to,cc:JOB.cc,recent:[]}));
-if(!Array.isArray(ME.recent))ME.recent=[];
+const ME=load('hw1-me',()=>({name:Q.get('by')||'',sig:'',neal:true,others:'',recent:[]}));
+if(!Array.isArray(ME.recent))ME.recent=[];if(ME.neal===undefined)ME.neal=true;if(ME.others===undefined)ME.others='';
 let V='home',PH={};
 let saveT;function saveNow(){clearTimeout(saveT);try{localStorage.setItem('hw1-fence',JSON.stringify(D.fence));localStorage.setItem('hw1-plant',JSON.stringify(D.plant));localStorage.setItem('hw1-me',JSON.stringify(ME))}catch(e){toast('Phone storage is full - remove a photo.')}}
 function later(){clearTimeout(saveT);saveT=setTimeout(saveNow,400)}
@@ -145,14 +145,15 @@ function render(){
   <div><label>Date</label><input type="date" value="${esc(d.date)}" onchange="D.${f}.date=this.value;saveNow()"></div></div>
   <label>Signature <button class="sm" style="float:right;margin-top:-6px" onclick="clearSig()">Clear</button></label><canvas id="sig"></canvas>
   </div>`;
- h+=`<div class="card"><h2>Email it</h2>
-  <label>Send to</label><input type="email" multiple list="recent" value="${esc(ME.to)}" oninput="ME.to=this.value;later()" placeholder="name@company.com">
-  <label>CC (optional)</label><input type="email" multiple list="recent" value="${esc(ME.cc)}" oninput="ME.cc=this.value;later()">
+ h+=`<div class="card" id="emailcard"><h2>Email it</h2>
+  <label>Send to</label>
+  <button class="${ME.neal?'on':''}" style="width:100%;text-align:left" onclick="ME.neal=!ME.neal;saveNow();render();toEmail()">${ME.neal?'☑':'☐'} Neal Murley (Blue Pine PM)</button>
+  <label>Anyone else (optional)</label><input type="email" multiple list="recent" value="${esc(ME.others)}" oninput="ME.others=this.value;later()" placeholder="type an email address">
   <datalist id="recent">${ME.recent.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>
   <div class="hint">Separate more than one address with a comma.</div>
   <button class="primary" style="width:100%;margin-top:10px;padding:15px" onclick="sendForm('${f}')">📧 Email the PDF</button>
   <button style="width:100%;margin-top:8px" onclick="savePdf('${f}')">⬇ Just save the PDF</button>
-  <div class="hint" style="margin-top:10px">Your email app opens with the PDF attached and the address copied, so paste it into To if it isn't filled in.${def.qcCol?' The PDF is the client\'s 12.01 layout; the Quality Coordinator columns are left blank for them.':''}</div></div>`;
+  <div class="hint" style="margin-top:10px">Your email app opens with the PDF attached. If the To line is empty, tap it and paste - the addresses are already copied.${def.qcCol?' The PDF is the client\'s 12.01 layout; the Quality Coordinator columns are left blank for them.':''}</div></div>`;
  document.getElementById('app').innerHTML=h;
  initSig();
 }
@@ -292,7 +293,7 @@ async function preview(f){if(!window.PDFLib){toast('Needs signal the very first 
  try{const b=await buildPdf(f),u=URL.createObjectURL(b),w=window.open(u,'_blank');if(!w){const a=document.createElement('a');a.href=u;a.download=baseName(f)+'.pdf';a.click()}toast('Done',1000)}catch(e){toast('Could not build the PDF: '+e.message,5000)}}
 
 // ---------- send ----------
-function toEmail(){const c=document.querySelector('.card:last-of-type');if(c)c.scrollIntoView({behavior:'smooth'})}
+function toEmail(){const c=document.getElementById("emailcard");if(c)c.scrollIntoView({behavior:'smooth'})}
 const addrs=s=>String(s||'').split(/[,;\s]+/).map(x=>x.trim()).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
 function check(f){const d=D[f],c=counts(f),miss=[];
  if(f==='fence'&&!d.work.length)miss.push('Removing or installing');if(f==='plant'&&!d.area)miss.push('Area');
@@ -300,8 +301,8 @@ function check(f){const d=D[f],c=counts(f),miss=[];
  if(c.no&&!d.comment.trim())miss.push('a comment for the No answer'+(c.no>1?'s':''));
  return !miss.length||confirm('Missing: '+miss.join(', ')+'.\n\nGo ahead anyway?')}
 async function sendForm(f){
- const to=addrs(ME.to),cc=addrs(ME.cc);
- if(!to.length){toast('Type the email address to send it to.');document.querySelector('input[type=email]')?.focus();return}
+ const to=[...new Set([...(ME.neal?[JOB.to]:[]),...addrs(ME.others)])],cc=[];
+ if(!to.length){toast('Tick Neal or type an email address.');document.querySelector('input[type=email]')?.focus();return}
  // copy the address now, while the tap still counts, so it can be pasted into To
  try{navigator.clipboard.writeText(to.join(', '))}catch(e){}
  if(!check(f))return;
@@ -316,7 +317,7 @@ ${c.no} item${c.no>1?'s':''} marked No - see the comments.`:''}
 
 ${ME.name}
 Blue Pine Enterprises`;
- ME.recent=[...new Set([...to,...cc,...ME.recent])].slice(0,12);saveNow();
+ ME.recent=[...new Set([...addrs(ME.others),...ME.recent])].slice(0,12);saveNow();
  await shareOut(blob,name,to,cc,subject,body)}
 async function savePdf(f){if(!check(f))return;if(!window.PDFLib){toast('Needs signal the very first time to load.');return}
  try{const b=await buildPdf(f),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=baseName(f)+'.pdf';a.click();toast('PDF saved to Downloads',3000)}catch(e){toast('Could not build the PDF: '+e.message,5000)}}
